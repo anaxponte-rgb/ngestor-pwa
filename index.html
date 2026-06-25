@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#1a3a5c">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="NGestor">
+  <title>NGestor Técnico</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="app">
+
+  <!-- TELA: LOGIN -->
+  <div class="tela ativa" id="tela-login">
+    <div class="content" style="display:flex;flex-direction:column;justify-content:center;min-height:100%">
+      <div class="login-logo">
+        <div style="font-size:56px;margin-bottom:12px">🔧</div>
+        <h1>NGestor</h1>
+        <p>App de campo — Técnicos</p>
+      </div>
+      <div style="padding:0 4px">
+        <label class="campo-label">Usuário</label>
+        <input class="campo-input" type="text" id="login-usuario" placeholder="Seu usuário do nGestor" autocomplete="username">
+        <label class="campo-label">Senha</label>
+        <input class="campo-input" type="password" id="login-senha" placeholder="Sua senha" autocomplete="current-password">
+        <div id="login-erro" style="color:#e53935;font-size:13px;margin-bottom:12px;display:none"></div>
+        <button class="btn btn-primary" id="btn-login" onclick="fazerLogin()">Entrar</button>
+        <p style="text-align:center;font-size:12px;color:#aaa;margin-top:8px">Use as mesmas credenciais do sistema nGestor</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TELA: LISTA OS -->
+  <div class="tela" id="tela-lista">
+    <div class="topbar">
+      <h1>Minhas OS</h1>
+      <button class="btn-icon" onclick="sair()" title="Sair">⏻</button>
+    </div>
+    <div class="content">
+      <div class="filtros" id="filtros-container"></div>
+      <div id="lista-container"></div>
+    </div>
+  </div>
+
+  <!-- TELA: DETALHES OS -->
+  <div class="tela" id="tela-detalhe">
+    <div class="topbar">
+      <button class="btn-back" onclick="navegar('lista')">←</button>
+      <h1 id="detalhe-titulo">Detalhes da OS</h1>
+    </div>
+    <div class="content" id="detalhe-content"></div>
+  </div>
+
+  <!-- TELA: INTERVENÇÃO -->
+  <div class="tela" id="tela-intervencao">
+    <div class="topbar">
+      <button class="btn-back" onclick="navegar('detalhe')">←</button>
+      <h1>Registrar Intervenção</h1>
+    </div>
+    <div class="content">
+      <div class="card">
+        <label class="campo-label">Descrição do serviço realizado</label>
+        <textarea class="campo-input" id="interv-descricao" placeholder="Descreva detalhadamente o que foi feito..."></textarea>
+
+        <label class="campo-label">Fotos do atendimento (até 5)</label>
+        <div class="fotos-grid" id="fotos-grid">
+          <div class="foto-slot" onclick="abrirCamera(0)"><span class="ico-mais">+</span></div>
+          <div class="foto-slot" onclick="abrirCamera(1)"><span class="ico-mais">+</span></div>
+          <div class="foto-slot" onclick="abrirCamera(2)"><span class="ico-mais">+</span></div>
+          <div class="foto-slot" onclick="abrirCamera(3)"><span class="ico-mais">+</span></div>
+          <div class="foto-slot" onclick="abrirCamera(4)"><span class="ico-mais">+</span></div>
+        </div>
+        <input type="file" id="input-foto" accept="image/*" capture="environment" onchange="receberFoto(event)">
+      </div>
+      <button class="btn btn-success" onclick="salvarIntervencao()">✓ Salvar intervenção</button>
+    </div>
+  </div>
+
+  <!-- TELA: ASSINATURA -->
+  <div class="tela" id="tela-assinatura">
+    <div class="topbar">
+      <button class="btn-back" onclick="navegar('detalhe')">←</button>
+      <h1>Assinatura do Cliente</h1>
+    </div>
+    <div class="content">
+      <div class="card">
+        <p style="font-size:14px;color:#555;margin-bottom:12px">Peça ao cliente para assinar abaixo com o dedo:</p>
+        <canvas id="canvas-assinatura"></canvas>
+        <div style="display:flex;gap:8px;margin-top:10px">
+          <button class="btn btn-ghost" style="flex:1;margin:0" onclick="limparAssinatura()">Limpar</button>
+          <button class="btn btn-success" style="flex:2;margin:0" onclick="salvarAssinatura()">✓ Confirmar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TELA: STATUS -->
+  <div class="tela" id="tela-status">
+    <div class="topbar">
+      <button class="btn-back" onclick="navegar('detalhe')">←</button>
+      <h1>Alterar Status</h1>
+    </div>
+    <div class="content">
+      <div class="card">
+        <p style="font-size:14px;color:#666;margin-bottom:16px">Selecione o novo status da OS:</p>
+        <div id="status-opcoes"></div>
+        <button class="btn btn-primary" style="margin-top:8px" onclick="confirmarStatus()">✓ Confirmar alteração</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
